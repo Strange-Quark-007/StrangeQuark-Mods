@@ -38,6 +38,7 @@ rootProject.name = 'StrangeQuark-Mods'
 def enabledMods = [
         'allay-item-reservation',
         'analog-redstone-lamp',
+        'beacon-in-a-box',
         'drenched-wings',
         'mob-census',
         'revert-zombie-reinforcement',
