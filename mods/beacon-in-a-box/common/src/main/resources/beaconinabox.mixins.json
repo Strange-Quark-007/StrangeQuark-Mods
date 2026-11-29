@@ -1,0 +1,21 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "dev.strangequark.beaconinabox.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "mixins": [
+        "BeaconBlockEntityAccessor",
+        "BlockItemMixin",
+        "RandomizableContainerBlockEntityMixin",
+        "ShulkerBoxBlockEntityMixin",
+        "ShulkerBoxBlockMixin"
+    ],
+    "client": [],
+    "server": [],
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "overwrites": {
+        "requireAnnotations": true
+    }
+}
