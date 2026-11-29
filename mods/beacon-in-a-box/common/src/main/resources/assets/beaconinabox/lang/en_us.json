@@ -1,0 +1,6 @@
+{
+    "tooltip.beaconinabox.packed_level": "Packed Beacon (Level %s)",
+    "tooltip.beaconinabox.unpack_hint": "Place with Shift + Right-Click to unpack",
+    "message.beaconinabox.locked": "This shulker box is sealed with a packed beacon.",
+    "message.beaconinabox.no_space": "Not enough clear space to unpack beacon."
+}
