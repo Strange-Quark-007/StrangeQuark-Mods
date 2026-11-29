@@ -16,6 +16,12 @@ A collection of lightweight, vanilla-friendly Minecraft mods for Fabric and NeoF
 
   [![Mod Downloads](https://img.shields.io/modrinth/dt/4gvjX4E3?logo=modrinth&style=for-the-badge&labelColor=002244&color=164A7C)](https://modrinth.com/mod/analog-redstone-lamp) &nbsp;&nbsp;&nbsp;&nbsp; [![Mod Downloads](https://img.shields.io/curseforge/dt/1447280?logo=curseforge&style=for-the-badge&labelColor=002244&color=164A7C)](https://www.curseforge.com/minecraft/mc-mods/analog-redstone-lamp)
 
+[**Beacon In A Box**](mods/beacon-in-a-box)
+
+- Pack and unpack entire beacon pyramids (including active effects) into a single Shulker Box.
+
+  [![Mod Downloads](https://img.shields.io/modrinth/dt/716XBO2I?logo=modrinth&style=for-the-badge&labelColor=002244&color=164A7C)](https://modrinth.com/mod/beacon-in-a-box) &nbsp;&nbsp;&nbsp;&nbsp; [![Mod Downloads](https://img.shields.io/curseforge/dt/1839387?logo=curseforge&style=for-the-badge&labelColor=002244&color=164A7C)](https://www.curseforge.com/minecraft/mc-mods/beacon-in-a-box)
+
 [**Drenched Wings**](mods/drenched-wings)
 
 - Blocks elytra use in liquids, applies environmental penalties, and enforces cooldowns. Fully configurable through server gamerules.
