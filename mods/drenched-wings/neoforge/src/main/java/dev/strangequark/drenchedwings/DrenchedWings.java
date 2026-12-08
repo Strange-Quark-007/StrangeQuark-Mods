@@ -1,18 +1,11 @@
 package dev.strangequark.drenchedwings;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.serialization.Codec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRule;
-import net.minecraft.world.level.gamerules.GameRuleCategory;
-import net.minecraft.world.level.gamerules.GameRuleType;
-import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -54,31 +47,13 @@ public class DrenchedWings {
     }
 
     private static GameRule<Boolean> registerBoolean(RegisterEvent.RegisterHelper<GameRule<?>> helper, String name, boolean defaultValue) {
-        GameRule<Boolean> rule = new GameRule<>(
-                GameRuleCategory.PLAYER,
-                GameRuleType.BOOL,
-                BoolArgumentType.bool(),
-                GameRuleTypeVisitor::visitBoolean,
-                Codec.BOOL,
-                value -> value ? 1 : 0,
-                defaultValue,
-                FeatureFlagSet.of()
-        );
+        GameRule<Boolean> rule = CommonClass.createBooleanGameRule(defaultValue);
         helper.register(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), rule);
         return rule;
     }
 
     private static GameRule<Integer> registerInteger(RegisterEvent.RegisterHelper<GameRule<?>> helper, String name, int defaultValue, int min, int max) {
-        GameRule<Integer> rule = new GameRule<>(
-                GameRuleCategory.PLAYER,
-                GameRuleType.INT,
-                IntegerArgumentType.integer(min, max),
-                GameRuleTypeVisitor::visitInteger,
-                Codec.intRange(min, max),
-                Integer::intValue,
-                defaultValue,
-                FeatureFlagSet.of()
-        );
+        GameRule<Integer> rule = CommonClass.createIntegerGameRule(defaultValue, min, max);
         helper.register(Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), rule);
         return rule;
     }

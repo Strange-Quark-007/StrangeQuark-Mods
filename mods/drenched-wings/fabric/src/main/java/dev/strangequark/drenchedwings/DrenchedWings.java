@@ -1,8 +1,5 @@
 package dev.strangequark.drenchedwings;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.serialization.Codec;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -10,11 +7,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.GameRule;
-import net.minecraft.world.level.gamerules.GameRuleCategory;
-import net.minecraft.world.level.gamerules.GameRuleType;
-import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 
 public class DrenchedWings implements ModInitializer {
 
@@ -30,8 +23,6 @@ public class DrenchedWings implements ModInitializer {
         CommonClass.APPLY_ELYTRA_COOLDOWN_FROM_SPLASH_WATER = registerBoolean("apply_elytra_cooldown_from_splash_water", true);
         CommonClass.ELYTRA_COOLDOWN_SECONDS = registerInteger("elytra_cooldown_seconds", 20, 0, 30);
 
-        CommonClass.init();
-
         ServerTickEvents.END_SERVER_TICK.register(CommonClass::handleServerTick);
 
         UseItemCallback.EVENT.register((player, level, interactionHand) -> {
@@ -43,30 +34,18 @@ public class DrenchedWings implements ModInitializer {
     }
 
     private static GameRule<Boolean> registerBoolean(String name, boolean defaultValue) {
-        GameRule<Boolean> rule = new GameRule<>(
-                GameRuleCategory.PLAYER,
-                GameRuleType.BOOL,
-                BoolArgumentType.bool(),
-                GameRuleTypeVisitor::visitBoolean,
-                Codec.BOOL,
-                value -> value ? 1 : 0,
-                defaultValue,
-                FeatureFlagSet.of()
+        return Registry.register(
+                BuiltInRegistries.GAME_RULE,
+                Identifier.fromNamespaceAndPath(Constants.MOD_ID, name),
+                CommonClass.createBooleanGameRule(defaultValue)
         );
-        return Registry.register(BuiltInRegistries.GAME_RULE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), rule);
     }
 
     private static GameRule<Integer> registerInteger(String name, int defaultValue, int min, int max) {
-        GameRule<Integer> rule = new GameRule<>(
-                GameRuleCategory.PLAYER,
-                GameRuleType.INT,
-                IntegerArgumentType.integer(min, max),
-                GameRuleTypeVisitor::visitInteger,
-                Codec.intRange(min, max),
-                Integer::intValue,
-                defaultValue,
-                FeatureFlagSet.of()
+        return Registry.register(
+                BuiltInRegistries.GAME_RULE,
+                Identifier.fromNamespaceAndPath(Constants.MOD_ID, name),
+                CommonClass.createIntegerGameRule(defaultValue, min, max)
         );
-        return Registry.register(BuiltInRegistries.GAME_RULE, Identifier.fromNamespaceAndPath(Constants.MOD_ID, name), rule);
     }
 }

@@ -1,13 +1,21 @@
 package dev.strangequark.drenchedwings;
 
+import com.mojang.serialization.Codec;
+import net.minecraft.advancements.predicates.MinMaxBounds;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRule;
+import net.minecraft.world.level.gamerules.GameRuleCategory;
+import net.minecraft.world.level.gamerules.GameRuleType;
+import net.minecraft.world.level.gamerules.GameRuleTypeVisitor;
 
 public class CommonClass {
 
@@ -19,7 +27,30 @@ public class CommonClass {
     public static GameRule<Boolean> APPLY_ELYTRA_COOLDOWN_FROM_SPLASH_WATER;
     public static GameRule<Integer> ELYTRA_COOLDOWN_SECONDS;
 
-    public static void init() {
+    public static GameRule<Boolean> createBooleanGameRule(boolean defaultValue) {
+        return new GameRule<>(
+                GameRuleCategory.PLAYER,
+                GameRuleType.BOOL,
+                BooleanArgument.INSTANCE,
+                GameRuleTypeVisitor::visitBoolean,
+                Codec.BOOL,
+                value -> value ? 1 : 0,
+                defaultValue,
+                FeatureFlagSet.of()
+        );
+    }
+
+    public static GameRule<Integer> createIntegerGameRule(int defaultValue, int min, int max) {
+        return new GameRule<>(
+                GameRuleCategory.PLAYER,
+                GameRuleType.INT,
+                new IntegerArgument(MinMaxBounds.Bounds.between(min, max)),
+                GameRuleTypeVisitor::visitInteger,
+                Codec.intRange(min, max),
+                Integer::intValue,
+                defaultValue,
+                FeatureFlagSet.of()
+        );
     }
 
     public static void handleServerTick(MinecraftServer server) {

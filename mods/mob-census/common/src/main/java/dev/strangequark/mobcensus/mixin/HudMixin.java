@@ -1,7 +1,6 @@
 package dev.strangequark.mobcensus.mixin;
 
 import dev.strangequark.mobcensus.gui.MobCensusHud;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class HudMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void mobcensus$renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void mobcensus$renderHud(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         MobCensusHud.render(graphics);
     }
 }
