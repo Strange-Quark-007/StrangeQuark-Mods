@@ -7,7 +7,7 @@ A signal of 1 gives a faint pulse, 15 burns bright — finally, your lamps under
 
 ## Requirements
 
-- Fabric API (only for Fabric Loader)
+- Fabric Loader (Fabric) / NeoForge
 
 ## Note
 

@@ -11,7 +11,7 @@ This mod enhances the functionality of copper bulbs by changing the comparator o
 - Oxidized - 4
 
 ## Requirements
-- Fabric API (Fabric) / NeoForge
+- Fabric Loader (Fabric) / NeoForge
 
 ## Note
 - This mod is server-side only. 

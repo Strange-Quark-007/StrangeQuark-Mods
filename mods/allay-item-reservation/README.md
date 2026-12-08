@@ -14,7 +14,7 @@ A lightweight Minecraft mod that coordinates nearby Allays so they don't swarm t
 
 ## Requirements
 
-- Fabric API (Fabric) / NeoForge
+- Fabric Loader (Fabric) / NeoForge
 
 ## Note
 
